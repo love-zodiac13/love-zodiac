@@ -121,6 +121,13 @@
 #profile .barrow{grid-template-columns:minmax(112px,140px) minmax(0,1fr) 38px;align-items:center}
 #profile .barrow>span:first-child{overflow-wrap:anywhere;line-height:1.4}
 @media(max-width:600px){#profile .barrow{grid-template-columns:108px minmax(0,1fr) 33px;gap:7px;font-size:12px}}
+
+.match-overall-label{font-size:14px;color:var(--muted);margin:0}
+.match-overall{font-family:Georgia,serif;color:var(--gold);font-size:clamp(56px,12vw,82px);line-height:1.15;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.match-overall span{font-size:.4em;margin-left:3px}
+.match-score-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.match-direction-score{font-family:Georgia,serif;color:var(--gold);font-size:27px;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.match-direction-score small{font-size:.55em;margin-left:2px}
 </style></head>
 <body>
 <header><button class="brand" id="homeBtn">✧ LOVE ZODIAC 13</button><div class="nav"><button id="matchBtn">相性</button><button id="typesBtn">図鑑</button><button id="resultBtn" hidden>結果</button></div></header>
@@ -344,11 +351,15 @@ function compatibility(prefill){
  refresh();bind('runMatch',()=>{if(matchSelections.some(s=>s===''))return;const vals=matchSelections.map(Number);if(vals.some(i=>!Number.isInteger(i)||i<0||i>=T.length))return;const output=document.getElementById('matchOutput');output.innerHTML=matchReport(vals);output.scrollIntoView({behavior:'smooth',block:'start'});});
  bind('clearMatch',()=>compatibility(['','','','']));bind('matchHome',home);
 }
-function matchClass(g,n){return g===n?'exact':T[g].e===T[n].e?'element':'different'}
-function pairType(i,subtitle){const t=T[i];return '<div class="pair-type" style="--ec:'+E[t.e][2]+'"><span class="small muted">'+subtitle+'</span><span class="pair-symbol">'+t.s+'</span><b>'+t.z+'</b><span class="small muted">'+t.t+'</span></div>'}
-function matchDirection(g,n,title){const c=matchClass(g,n),giver=T[g],need=T[n],conflict=CONFLICTS[g+','+n];const label={exact:'愛情タイプが一致',element:'元素の共通性あり',different:'愛情タイプが異なる'}[c];let explanation=c==='exact'?'届けたい愛と受け取りたい愛が一致しています。具体的に嬉しい行動や頻度を確かめると、より理解しやすくなります。':c==='element'?'同じ元素に属していますが、具体的な愛情表現は異なります。共通する価値観を手がかりに、相手が何を求めているか話してみましょう。':'届ける愛と求める愛の第一候補が異なります。愛情がないと判断するのではなく、伝え方の違いとして考えてみましょう。';return '<article class="match-direction"><h3>'+title+'</h3><span class="match-badge">'+label+'</span><div class="match-pair">'+pairType(g,'届けたい愛')+'<span class="pair-arrow" aria-hidden="true">→</span>'+pairType(n,'求めたい愛')+'</div><p><b>届け方：</b>'+giver.g+'<br><b>受け取り方：</b>'+need.n+'</p><p class="small">'+explanation+'</p>'+(conflict?'<div class="insight-tone doubt"><b>すれ違いの可能性</b><p>'+conflict[0]+'</p><p class="small"><b>調整のヒント：</b>'+conflict[1]+'</p></div>':'<div class="insight-tone"><b>話し合いのヒント</b><p>'+INSIGHTS[n].ask+'</p></div>')+'<details class="insight-detail"><summary>送り手の愛情表現を読み解く</summary>'+translateCard(g)+'</details></article>'}
-function matchReport([ag,an,bg,bn]){const a=matchClass(ag,bn),b=matchClass(bg,an);let title=a==='exact'&&b==='exact'?'お互いの第一希望が一致':a==='exact'||b==='exact'?'片方向に第一希望の一致あり':a==='element'||b==='element'?'共通する元素から理解を深める':'愛情表現の違いを理解する';return '<div class="match-summary"><h3>'+title+'</h3><p class="muted small">第1位の4タイプから見た比較です。実際の愛情の強さや相性の良し悪しを判定するものではありません。点数化せず、ふたりの方向別に見ていきます。</p></div>'+matchDirection(ag,bn,'あなたから相手へ')+matchDirection(bg,an,'相手からあなたへ')}
 
+function matchClass(g,n){return g===n?'exact':CONFLICTS[g+','+n]?'conflict':T[g].e===T[n].e?'element':'different'}
+// Editorial, bounded entertainment score. Not an empirical probability or relationship outcome.
+const MATCH_SCORES={exact:96,element:82,different:64,conflict:42};
+function matchScore(g,n){return MATCH_SCORES[matchClass(g,n)]}
+function overallMatch([ag,an,bg,bn]){return Math.round((matchScore(ag,bn)+matchScore(bg,an))/2)}
+function pairType(i,subtitle){const t=T[i];return '<div class="pair-type" style="--ec:'+E[t.e][2]+'"><span class="small muted">'+subtitle+'</span><span class="pair-symbol">'+t.s+'</span><b>'+t.z+'</b><span class="small muted">'+t.t+'</span></div>'}
+function matchDirection(g,n,title){const c=matchClass(g,n),giver=T[g],need=T[n],conflict=CONFLICTS[g+','+n],score=matchScore(g,n);const label={exact:'愛情タイプが一致',element:'元素の共通性あり',different:'愛情タイプが異なる',conflict:'伝え方にすれ違いの可能性'}[c];const explanation=c==='exact'?'届けたい愛と受け取りたい愛が一致しています。具体的に嬉しい行動や頻度を確かめると、より理解しやすくなります。':c==='element'?'同じ元素に属していますが、具体的な愛情表現は異なります。共通する価値観を手がかりに、相手が何を求めているか話してみましょう。':'届ける愛と求める愛の第一候補が異なります。愛情がないと判断するのではなく、伝え方の違いとして考えてみましょう。';return '<article class="match-direction"><div class="match-score-row"><h3>'+title+'</h3><span class="match-direction-score">'+score+'<small>%</small></span></div><span class="match-badge">'+label+'</span><div class="match-pair">'+pairType(g,'届けたい愛')+'<span class="pair-arrow" aria-hidden="true">→</span>'+pairType(n,'求めたい愛')+'</div><p><b>届け方：</b>'+giver.g+'<br><b>受け取り方：</b>'+need.n+'</p><p class="small">'+explanation+'</p>'+(conflict?'<div class="insight-tone doubt"><b>すれ違いの可能性</b><p>'+conflict[0]+'</p><p class="small"><b>調整のヒント：</b>'+conflict[1]+'</p></div>':'<div class="insight-tone"><b>話し合いのヒント</b><p>'+INSIGHTS[n].ask+'</p></div>')+'<details class="insight-detail"><summary>送り手の愛情表現を読み解く</summary>'+translateCard(g)+'</details></article>'}
+function matchReport([ag,an,bg,bn]){const a=matchClass(ag,bn),b=matchClass(bg,an),score=overallMatch([ag,an,bg,bn]);let title=a==='exact'&&b==='exact'?'お互いの第一希望が一致':a==='exact'||b==='exact'?'片方向に第一希望の一致あり':a==='element'||b==='element'?'共通する元素から理解を深める':'愛情表現の違いを理解する';return '<div class="match-summary"><p class="match-overall-label">ふたりの相性スコア</p><div class="match-overall">'+score+'<span>%</span></div><h3>'+title+'</h3><p class="muted small">第1位の4タイプだけをもとに、一致・元素・すれ違い例から算出する独自の参考スコアです。関係の良し悪しや将来を予測するものではありません。</p></div>'+matchDirection(ag,bn,'あなたから相手へ')+matchDirection(bg,an,'相手からあなたへ')}
 let bookScroll=0;
 function typebook(restore=false){
  const card=(t,i)=>'<button class="book-tile" data-book-type="'+i+'" style="--ec:'+E[t.e][2]+'" aria-label="'+t.z+' '+t.t+'の詳細を見る"><span class="book-symbol" aria-hidden="true">'+t.s+'</span><span class="book-title"><b>'+t.z+'</b><small>'+t.t+'</small></span><span class="book-arrow" aria-hidden="true">›</span></button>';
