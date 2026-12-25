@@ -115,6 +115,8 @@
 .priority-item .scale-labels{gap:16px}
 .priority-item .scale-labels span{color:var(--ink)!important;flex:1;line-height:1.5}
 .priority-item .scale-stars::before{background:linear-gradient(90deg,#b7a4e1,#666682 50%,#b7a4e1)}
+
+.quiz-instructions{margin:10px 0 12px;padding:13px 16px}.quiz-instructions p{margin:0;font-size:14px;color:var(--muted)}
 </style></head>
 <body>
 <header><button class="brand" id="homeBtn">✧ LOVE ZODIAC 13</button><div class="nav"><button id="matchBtn">相性</button><button id="typesBtn">図鑑</button><button id="resultBtn" hidden>結果</button></div></header>
@@ -123,19 +125,19 @@
 <script>
 'use strict';
 const T=[
-{z:'牡羊座',s:'♈︎',t:'情熱型',e:0,g:'強い気持ちを率直に伝える',n:'強く求められること',fear:'無関心や熱量の消失',tip:'相手にとって心地よい愛情表現の頻度や熱量を確かめよう。',q:[['好きな気持ちは、できるだけ直接的に伝えたい。','愛する人に強いときめきや高揚感を届けたい。','会いたい、好きだという気持ちを積極的に表現したい。'],['相手から強く求められると愛を感じる。','相手の情熱的な言葉や態度に心が動く。','関係の中でときめきや強い好意を感じていたい。']]},
-{z:'獅子座',s:'♌︎',t:'承認型',e:0,g:'存在や魅力を肯定する',n:'自分の価値を認められること',fear:'否定や軽視',tip:'評価や賞賛だけでなく、相手の存在自体も大切にしよう。',q:[['相手の魅力や良いところを言葉にして伝えたい。','相手が努力して成し遂げたことを積極的に称えたい。','相手に自分の価値を実感してもらいたい。'],['自分の魅力を言葉にして認めてもらいたい。','努力や成果に対して喜んでもらえると嬉しい。','自分の存在に価値があると感じさせてほしい。']]},
-{z:'射手座',s:'♐︎',t:'成長型',e:0,g:'可能性や挑戦を後押しする',n:'可能性を信じてもらうこと',fear:'停滞や可能性の否定',tip:'成長の速度や方向は、相手自身に決めてもらおう。',q:[['相手が新しい挑戦をするときは背中を押したい。','相手がまだ知らない世界や選択肢を紹介したい。','相手が自分の可能性を広げる機会を作りたい。'],['自分の新しい挑戦を応援してもらいたい。','知らなかった世界や考え方に出会わせてほしい。','自分の可能性を信じ、成長を後押ししてほしい。']]},
-{z:'双子座',s:'♊︎',t:'共有型',e:1,g:'時間や経験、感情を分かち合う',n:'日常を一緒に分かち合うこと',fear:'疎外や交流の断絶',tip:'一緒の時間と、それぞれの時間のバランスを相談しよう。',q:[['何気ない日常の出来事を相手と共有したい。','趣味や体験を一緒に楽しむ時間を作りたい。','嬉しかったことや面白かったことを真っ先に伝えたい。'],['何気ない日常を一緒に過ごせると愛を感じる。','相手からその日の出来事や感情を共有してほしい。','一緒に楽しめる体験や思い出を増やしたい。']]},
-{z:'天秤座',s:'♎︎',t:'尊敬型',e:1,g:'相手を対等な人格として扱う',n:'人格や判断を尊重されること',fear:'見下されることや支配',tip:'対等さを保ちながら、感情も伝えてみよう。',q:[['意見が違っても相手の考えを一つの立場として尊重したい。','相手の能力や判断を信頼し、対等に関わりたい。','相手の決定を自分の考えだけで否定したくない。'],['自分の考えを対等な意見として扱ってほしい。','自分の能力や判断に敬意を払ってほしい。','意見が違う場面でも、人格を尊重してほしい。']]},
-{z:'水瓶座',s:'♒︎',t:'自由型',e:1,g:'相手が自分らしく生きる自由を守る',n:'束縛されず自分らしくいられること',fear:'干渉や自由の喪失',tip:'自由を尊重することと、関心を示すことは両立できる。',q:[['愛する相手にも一人の時間や自分の趣味を楽しんでほしい。','相手の交友関係や生活を自分の都合で制限したくない。','相手が自分とは異なる人生の選択をする自由を大切にしたい。'],['交際していても自分だけの時間を大切にしたい。','趣味や交友関係を過度に制限されたくない。','相手とは別の選択をしても自由を認めてほしい。']]},
-{z:'蟹座',s:'♋︎',t:'保護型',e:2,g:'困難なときに守り、支える',n:'弱ったときに頼れること',fear:'困難なときに見捨てられること',tip:'助けが必要かを確認し、相手の自立も尊重しよう。',q:[['相手がつらい状況にいるとき、そばで支えたい。','相手が危機や困難に直面したとき力になりたい。','相手が安心して頼れる存在でありたい。'],['困難に直面したときは相手に支えてほしい。','弱ったとき、安心して頼れる存在がほしい。','一人で抱えきれない問題に直面したとき助けてほしい。']]},
-{z:'蠍座',s:'♏︎',t:'理解型',e:2,g:'相手の内面や背景を深く知る',n:'本質を理解してもらうこと',fear:'誤解や心の孤独',tip:'理解したつもりにならず、相手の言葉を大切にしよう。',q:[['相手の行動だけでなく、その背景にある気持ちを知りたい。','相手がどんな価値観や思考を持っているか深く理解したい。','相手自身も言葉にしにくい気持ちに耳を傾けたい。'],['表面的な印象だけでなく、自分の内面を理解してほしい。','自分がなぜそう考えるのか、その背景まで知ってほしい。','言葉にしにくい気持ちも丁寧に聞いてもらいたい。']]},
-{z:'魚座',s:'♓︎',t:'受容型',e:2,g:'弱さも含め、ありのままを受け止める',n:'条件なしに受け入れてもらうこと',fear:'拒絶や条件付きの愛',tip:'受容と、許容できない行動への境界線は両立する。',q:[['相手がうまくいかないときでも、変わらず大切にしたい。','相手が無理に良く見せなくてもいられる居場所になりたい。','相手の欠点や弱さを含めて大切にしたい。'],['弱さや欠点を見せても受け入れてほしい。','無理に自分を良く見せなくてもいられる関係がほしい。','何かを達成しなくても、自分自身を受け止めてほしい。']]},
-{z:'牡牛座',s:'♉︎',t:'安定型',e:3,g:'誠実さと一貫性で信頼を築く',n:'安心できる継続的な関係',fear:'裏切りや不確実性',tip:'安心感を基盤に、変化についても話し合おう。',q:[['好きな人との約束は、小さなことでも大切に守りたい。','その時々の気分に左右されず誠実に関わりたい。','相手が将来も安心できる関係を作りたい。'],['約束や言動が一貫している相手に安心する。','長期的に信頼できる関係を築きたい。','気分によって態度が大きく変わらない誠実さを求めたい。']]},
-{z:'乙女座',s:'♍︎',t:'配慮型',e:3,g:'気持ちや要望に気づき応える',n:'気持ちや要望を汲んでもらうこと',fear:'気持ちや要望を無視されること',tip:'思いやりのために自分の気持ちまで抑えすぎないようにしよう。',q:[['相手が何を必要としているか、細かな変化にも気づきたい。','相手から要望を伝えられたら、できる範囲で丁寧に応えたい。','自分の行動が相手の負担にならないよう考えたい。'],['自分の小さな気持ちの変化に気づいてほしい。','こちらから伝えた要望に丁寧に応えてほしい。','相手が自分への影響を考え、思いやりを持って接してほしい。']]},
-{z:'山羊座',s:'♑︎',t:'献身型',e:3,g:'時間や労力を使って行動する',n:'具体的な行動で愛を示されること',fear:'口先だけの愛',tip:'献身は無理のない範囲で。見返りを当然と思わないようにしよう。',q:[['愛する相手のためなら時間や労力を積極的に使いたい。','言葉だけでなく具体的な行動で愛情を示したい。','相手が喜ぶなら、自分の資源を分けたい。'],['言葉だけでなく具体的な行動で愛を示してほしい。','自分のために時間や労力を使ってもらえると愛を感じる。','相手が自ら行動してくれることを大切にしたい。']]},
-{z:'へびつかい座',s:'⛎︎',t:'特権型',e:4,g:'相手だけの特別な居場所を作る',n:'他の誰とも違う存在として選ばれること',fear:'自分が代替可能な存在になること',tip:'特別さを大切にしながら、お互いの自由や境界線も守ろう。',q:[['好きな人には、他の人とは違う特別な接し方をしたい。','二人だけの習慣や呼び方など、固有の関係を築きたい。','相手に誰とも異なる存在として選んでいると伝えたい。'],['他の誰でもなく、自分だから選ばれたい。','二人にだけ通じる特別な関係性を感じたい。','相手の中で自分に固有の居場所があると嬉しい。']]}
+{z:'牡羊座',s:'♈︎',t:'情熱型',e:0,g:'強い気持ちを率直に伝える',n:'強く求められること',fear:'無関心や熱量の消失',tip:'相手にとって心地よい愛情表現の頻度や熱量を確かめよう。',q:[["会えない日でも、好きだという気持ちを言葉やメッセージで伝えることが多い。","気持ちが盛り上がると、照れより先に会いたいと伝えたくなる。",'会いたい、好きだという気持ちを積極的に表現したい。'],["連絡が続いていても、好きだとはっきり伝えてもらえないと愛情を感じにくい。","落ち着いた関係になっても、相手から会いたいと強く求められる瞬間がほしい。",'関係の中でときめきや強い好意を感じていたい。']]},
+{z:'獅子座',s:'♌︎',t:'承認型',e:0,g:'存在や魅力を肯定する',n:'自分の価値を認められること',fear:'否定や軽視',tip:'評価や賞賛だけでなく、相手の存在自体も大切にしよう。',q:[["相手の小さな成功を知ると、具体的に褒める言葉が自然に出る。","相手の得意なことを見つけると、それを本人に伝えることが多い。",'相手に自分の価値を実感してもらいたい。'],["自分の努力や成果を具体的に認めてくれる言葉に、特に愛情を感じる。","親しい相手から自分の良いところを言葉にしてもらえないと、少し寂しくなる。",'自分の存在に価値があると感じさせてほしい。']]},
+{z:'射手座',s:'♐︎',t:'成長型',e:0,g:'可能性や挑戦を後押しする',n:'可能性を信じてもらうこと',fear:'停滞や可能性の否定',tip:'成長の速度や方向は、相手自身に決めてもらおう。',q:[["相手が新しいことに興味を示すと、役立ちそうな情報や機会を紹介したくなる。","相手が挑戦を迷っているとき、安心させるだけでなく、できる可能性を一緒に考えることが多い。",'相手が自分の可能性を広げる機会を作りたい。'],["新しいことを始めるとき、相手が自分の可能性を信じて背中を押してくれることが大きな支えになる。","落ち着いた関係であっても、お互いに新しい世界や考え方を知る機会があることを重視する。",'自分の可能性を信じ、成長を後押ししてほしい。']]},
+{z:'双子座',s:'♊︎',t:'共有型',e:1,g:'時間や経験、感情を分かち合う',n:'日常を一緒に分かち合うこと',fear:'疎外や交流の断絶',tip:'一緒の時間と、それぞれの時間のバランスを相談しよう。',q:[["特に用事がなくても、日々の出来事を好きな人に話したくなる。","面白そうなことを見つけると、一人で楽しむだけでなく相手も誘いたくなる。",'嬉しかったことや面白かったことを真っ先に伝えたい。'],["愛情の言葉があっても、日常の出来事を共有する時間が少ないと寂しくなる。","特別なデートより、何気ない時間を一緒に過ごすことに親しさを感じる。",'一緒に楽しめる体験や思い出を増やしたい。']]},
+{z:'天秤座',s:'♎︎',t:'尊敬型',e:1,g:'相手を対等な人格として扱う',n:'人格や判断を尊重されること',fear:'見下されることや支配',tip:'対等さを保ちながら、感情も伝えてみよう。',q:[["相手から相談を受けたとき、答えを出してあげるより、対等に意見を交換する方が自然だ。","自分の方が詳しい話題でも、相手の考えを聞いて一緒に結論を出すことが多い。",'相手の決定を自分の考えだけで否定したくない。'],["相手が自分の意見を参考にしてくれることに、対等な関係である喜びを感じる。","意見が違うとき、ただ優しく慰められるよりも、同じ立場で話し合える方が親しさを感じる。",'意見が違う場面でも、人格を尊重してほしい。']]},
+{z:'水瓶座',s:'♒︎',t:'自由型',e:1,g:'相手が自分らしく生きる自由を守る',n:'束縛されず自分らしくいられること',fear:'干渉や自由の喪失',tip:'自由を尊重することと、関心を示すことは両立できる。',q:[["会いたい日でも相手が一人で過ごしたいなら、別々の時間を楽しめる方だ。","相手が休日を友人と過ごす予定を立てても、自分との時間が減ることをあまり気にしない。",'相手が自分とは異なる人生の選択をする自由を大切にしたい。'],["好きな相手と一緒にいる時間が続くと、一人で趣味を楽しむ時間もほしくなる。","趣味や休日の過ごし方を自分で決められる関係に、特に心地よさを感じる。",'相手とは別の選択をしても自由を認めてほしい。']]},
+{z:'蟹座',s:'♋︎',t:'保護型',e:2,g:'困難なときに守り、支える',n:'弱ったときに頼れること',fear:'困難なときに見捨てられること',tip:'助けが必要かを確認し、相手の自立も尊重しよう。',q:[["相手が体調を崩したと聞くと、まず何をしてあげられるか考えることが多い。","相手がつらそうなとき、必要なら頼ってほしいと自分から伝えることが多い。",'相手が安心して頼れる存在でありたい。'],["普段は自分で何でもできても、つらい日に頼れる相手がいないと、関係に不安を感じる。","困っているとき、話を聞くだけでなく具体的に支えてもらえると特に安心する。",'一人で抱えきれない問題に直面したとき助けてほしい。']]},
+{z:'蠍座',s:'♏︎',t:'理解型',e:2,g:'相手の内面や背景を深く知る',n:'本質を理解してもらうこと',fear:'誤解や心の孤独',tip:'理解したつもりにならず、相手の言葉を大切にしよう。',q:[["相手の何気ない発言でも、なぜそう考えるのか聞きたくなることが多い。","以前話してくれた相手の価値観と、今の言葉や行動を結び付けて考えることが多い。",'相手自身も言葉にしにくい気持ちに耳を傾けたい。'],["好きだと伝えてもらっていても、自分が何を考えているか理解してもらえないと寂しくなる。","以前話した価値観を覚えていて、別の場面でも理解してもらえると特に愛情を感じる。",'言葉にしにくい気持ちも丁寧に聞いてもらいたい。']]},
+{z:'魚座',s:'♓︎',t:'受容型',e:2,g:'弱さも含め、ありのままを受け止める',n:'条件なしに受け入れてもらうこと',fear:'拒絶や条件付きの愛',tip:'受容と、許容できない行動への境界線は両立する。',q:[["相手が弱さを打ち明けたとき、解決策を探すよりも、そのままでいていいと伝えたくなる。","相手が落ち込んでいるとき、無理に元気になる必要はないという雰囲気を作ることが多い。",'相手の欠点や弱さを含めて大切にしたい。'],["失敗したとき、励まされるよりも、変わらずいつも通りに接してもらえるとほっとする。","成果を褒められることより、何も達成していないときも変わらず大切にされることを重視する。",'何かを達成しなくても、自分自身を受け止めてほしい。']]},
+{z:'牡牛座',s:'♉︎',t:'安定型',e:3,g:'誠実さと一貫性で信頼を築く',n:'安心できる継続的な関係',fear:'裏切りや不確実性',tip:'安心感を基盤に、変化についても話し合おう。',q:[["相手との予定が決まったら、少し都合が変わっても、なるべく当初の約束を守る方だ。","忙しい日でも、相手が見通しを持てるよう予定の変更や連絡を前もって伝えることが多い。",'相手が将来も安心できる関係を作りたい。'],["楽しい時間を過ごしていても、次に会う予定や関係の見通しが立たないと落ち着かない。","熱烈な愛情の言葉より、日によって態度が大きく変わらないことに安心する。",'気分によって態度が大きく変わらない誠実さを求めたい。']]},
+{z:'乙女座',s:'♍︎',t:'配慮型',e:3,g:'気持ちや要望に気づき応える',n:'気持ちや要望を汲んでもらうこと',fear:'気持ちや要望を無視されること',tip:'思いやりのために自分の気持ちまで抑えすぎないようにしよう。',q:[["相手の表情や話し方が普段と少し違うと、つい気になって声をかけることが多い。","食事や会う場所を決めるとき、相手が過ごしやすい条件を自然と考える。",'自分の行動が相手の負担にならないよう考えたい。'],["自分から何も言わなくても、小さな気分の変化に気づいてもらえると特に愛情を感じる。","大きなプレゼントよりも、好みや体調を覚えていてくれる細かな気遣いが嬉しい。",'相手が自分への影響を考え、思いやりを持って接してほしい。']]},
+{z:'山羊座',s:'♑︎',t:'献身型',e:3,g:'時間や労力を使って行動する',n:'具体的な行動で愛を示されること',fear:'口先だけの愛',tip:'献身は無理のない範囲で。見返りを当然と思わないようにしよう。',q:[["相手が喜びそうなものを見つけると、時間を使ってそれを用意することが多い。","好意を言葉で伝えるより、相手の役に立つために実際に動く方が自然だ。",'相手が喜ぶなら、自分の資源を分けたい。'],["好きだと言ってくれていても、具体的な行動が伴わないと愛情を感じにくい。","相手が自分のために時間や手間をかけてくれたこと自体に、特に愛情を感じる。",'相手が自ら行動してくれることを大切にしたい。']]},
+{z:'へびつかい座',s:'⛎︎',t:'特権型',e:4,g:'相手だけの特別な居場所を作る',n:'他の誰とも違う存在として選ばれること',fear:'自分が代替可能な存在になること',tip:'特別さを大切にしながら、お互いの自由や境界線も守ろう。',q:[["友人とはしない、好きな相手だけの呼び方や習慣を作りたくなる。","普段の何気ないやり取りにも、二人だけに通じる特別なものを作るのが好きだ。",'相手に誰とも異なる存在として選んでいると伝えたい。'],["優しく接してもらえても、他の人にも同じ接し方をしていると、自分は特別ではないと感じる。","二人だけに通じる習慣や思い出があることに、特に愛情を感じる。",'相手の中で自分に固有の居場所があると嬉しい。']]}
 ];
 const E=[['火','心を輝かせる愛','#f4a38b'],['風','個を尊重する愛','#a2cde5'],['水','心を包み込む愛','#bdb1f0'],['土','関係を支える愛','#b5d1a5'],['独立','特別な関係を築く愛','#e6afd9']];
 // Result-page interpretation: these are hypotheses and conversation prompts, not observed behavior.
@@ -203,8 +205,21 @@ function translations(r){return '<div class="panel"><h3>愛の翻訳機</h3><p c
 function initInsights(r){document.getElementById('transSelect').addEventListener('change',e=>{document.getElementById('translated').innerHTML=translateCard(+e.target.value)})}
 
 const labels=['まったく当てはまらない','あまり当てはまらない','どちらともいえない','やや当てはまる','非常に当てはまる'];
-const app=document.querySelector('#app');const key='love-zodiac-13-v1';let state={mode:null,answers:[],pos:0,result:null},questions=[],scores=null,ranks=[[],[]],view='home',tab=0;
-function load(){try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&['short','long',null].includes(x.mode)){state=x;if(state.result&&!valid(state.result))state.result=null;if(state.mode){questions=makeQ(state.mode);if(state.mode==='short'&&Array.isArray(state.answers)&&state.answers.length===26){const old=state.answers;state.answers=[...old.slice(0,13),null,null,...old.slice(13),null,null];state.pos=state.answers.indexOf(null);}if(state.mode==='short'&&Array.isArray(state.answers)&&state.answers.length===30){state.answers=[...state.answers,...Array(13).fill(null)];state.pos=state.answers.indexOf(null);}if(state.mode==='long'&&Array.isArray(state.answers)&&[78,91].includes(state.answers.length)){const old=state.answers;state.answers=[...old.slice(0,26),null,...old.slice(39,65),null,...(old.length===91?old.slice(78,91):Array(13).fill(null)),...Array(13).fill(null)];state.pos=state.answers.indexOf(null);}if(!Array.isArray(state.answers)||state.answers.length!==questions.length||!state.answers.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=4))){state.answers=Array(questions.length).fill(null);state.pos=0;}state.pos=Math.min(questions.length-1,Math.max(0,Number.isInteger(state.pos)?state.pos:0));}}}catch(e){}}
+const app=document.querySelector('#app');const key='love-zodiac-13-v1';let state={mode:null,answers:[],pos:0,result:null,itemRevision:2},questions=[],scores=null,ranks=[[],[]],view='home',tab=0;
+
+function load(){try{
+ const x=JSON.parse(localStorage.getItem(key)||'null');
+ if(!x||!['short','long',null].includes(x.mode))return;
+ if(x.itemRevision!==2){
+  const draft=Array.isArray(x.answers)&&x.answers.some(v=>v!==null)&&!x.answers.every(v=>v!==null);
+  state={mode:null,answers:[],pos:0,result:valid(x.result)?x.result:null,itemRevision:2,updatedDraft:draft};
+  if(draft)state.previousDraft={mode:x.mode,answers:x.answers,pos:x.pos};
+  return;
+ }
+ state=x;if(state.result&&!valid(state.result))state.result=null;
+ if(state.mode){questions=makeQ(state.mode);if(!Array.isArray(state.answers)||state.answers.length!==questions.length||!state.answers.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=4))){state.answers=Array(questions.length).fill(null);state.pos=0;}
+ state.pos=Math.min(questions.length-1,Math.max(0,Number.isInteger(state.pos)?state.pos:0));}
+}catch(e){}}
 function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}document.querySelector('#resultBtn').hidden=!state.result}
 function screen(html,v){app.innerHTML=html;view=v;window.scrollTo({top:0,behavior:'instant'});}
 function bind(id,fn){document.getElementById(id)?.addEventListener('click',fn)}
@@ -216,37 +231,8 @@ const PRIORITY_QUESTIONS=[
  [{text:'相手に愛情を届けるとき、どちらの方法がより自分らしい？',ends:['言葉や気持ちを伝える','行動や環境を整える']},{text:'大切な相手との関係で、どちらをより重視したい？',ends:['二人のつながり','相手の自由や個性']}],
  [{text:'相手から愛情を受け取るとき、どちらがより心に響く？',ends:['言葉や気持ちを受け取る','行動や環境で支えてもらう']},{text:'愛されていると感じる関係で、どちらをより大切にしたい？',ends:['二人のつながり','自分の自由や個性']}]
 ];
-const AV_QUESTIONS=[
-'頻繁に好意を言葉や態度で伝えられると、負担に感じることがある。',
-'何度も褒められたり評価されたりすると、気疲れする。',
-'自分の成長や挑戦を積極的に勧められると、負担を感じる。',
-'こまめな連絡や、一緒に過ごす時間を多く求められると、疲れる。',
-'何でも自分の判断に委ねられたり、対等な判断を求められたりすると、負担に感じる。',
-'自分の自由を尊重するために距離を置かれると、寂しさや不安を感じる。',
-'必要か尋ねずに心配されたり、手助けをされたりすると、負担に感じる。',
-'自分の内面や感情を深く尋ねられると、負担に感じる。',
-'改善について話すよりも、今の自分を受け止めることを優先されると、物足りなさを感じる。',
-'予定や約束を前もって細かく決められると、窮屈に感じる。',
-'細かな気遣いや確認を何度もされると、気疲れする。',
-'相手が自分のために多くの時間や労力を使ってくれると、申し訳なさや負担を感じる。',
-'二人だけの特別な位置づけや優先順位を強く求められると、負担に感じる。'
-];
-
-const AV_QUESTIONS_SECOND=[
-'相手から強い好意や熱量を求められると、自分の気持ちが追いつかず負担になることがある。',
-'自分の良いところを繰り返し評価されると、期待に応え続けなければならないように感じる。',
-'今の状況に満足しているときにも、新しい目標や挑戦を勧められると重く感じる。',
-'日常の出来事をいつも共有する関係には、窮屈さを感じる。',
-'困った場面でも自分の判断に任せてくれる関わり方には、頼りにくさを感じる。',
-'お互いの行動に干渉しない関係が続くと、関心を持ってもらえていないように感じる。',
-'心配されて頻繁に手助けを申し出られると、気疲れする。',
-'考え方の背景まで詳しく聞かれると、そっとしておいてほしいと感じる。',
-'弱さをそのまま受け止める言葉が続くと、変化や成長を期待されていないように感じることがある。',
-'関係を安定させるために習慣や予定を固定されると、窮屈に感じる。',
-'小さな変化に気づいて何度も気遣われると、かえって落ち着かない。',
-'自分のために相手が予定を変えてくれると、お返しをしなければならないように感じる。',
-'二人だけの習慣や特別な扱いを維持するよう求められると、窮屈に感じる。'
-];
+const AV_QUESTIONS=["好きな相手でも、好意を何度も言葉で伝えられると少し疲れる。","好きな相手からでも、良いところを何度も褒められると落ち着かない。","自分は今のままで満足しているとき、新しいことに挑戦するよう勧められると負担に感じる。","好きな相手でも、毎日の出来事をこまめに共有することが続くと疲れる。","困ったときに自分の判断を信頼して任せてもらうだけだと、少し心細い。","相手が一人の時間を尊重して連絡を控えてくれると、かえって寂しくなることがある。","相手から体調や困り事を気にかけて何度も助けを申し出られると、気疲れする。","何気ない話でも、その背景にある気持ちまで詳しく尋ねられると疲れる。","うまくいかないことを話したとき、そのままでいいと受け止められるだけだと物足りなく感じる。","次に会う日や連絡のペースを前もって決める関係は、少し窮屈に感じる。","相手が小さな変化まで気づいて何度も確認してくれると、気を遣ってしまう。","相手が自分のために時間を使って何かを用意してくれると、お返しが気になってしまう。","二人だけの習慣や特別な扱いを大切にしたいと言われると、少し重く感じる。"];
+const AV_QUESTIONS_SECOND=["相手から会いたいという気持ちを何度も強く伝えられると、自分の気持ちが追いつかないことがある。","努力や成果を褒められ続けると、その期待に応え続けなければと思う。","好きな相手から新しい目標や改善のアイデアを次々に提案されると、疲れてしまう。","嬉しかったことを毎回報告するような関係は、自分には少し窮屈だ。","相手が自分と対等に意見を出し合うことを重視するとき、判断を任されること自体が重く感じられることがある。","お互いの行動に干渉しない関係が続くと、関心を持ってもらえていないように感じる。","まだ自分で対処できそうな場面でも、相手が何度も助けを申し出ると気疲れする。","自分の価値観や考え方を深く知ろうとする質問が続くと、そっとしておいてほしくなる。","弱さをそのまま受け止める言葉が続くと、成長を期待されていないように感じることがある。","安心できる関係のために予定や習慣を一定に保とうとされると、自由が減ったように感じる。","食事や予定について細かく気を遣われると、かえって落ち着かない。","相手が自分のために休みや予定を調整してくれると、申し訳なさを感じる。","二人だけに通じる特別な関係や習慣を作ろうとされると、少し負担に感じる。"];
 function makeQ(mode){
  const q=[];
  for(let a=0;a<2;a++){
@@ -262,7 +248,7 @@ function answerLabel(q,n){if(n===null)return '未回答';return q.ends?[q.ends[0
 function elementGroups(){return E.map((e,i)=>'<div class="element '+(i===4?'special':'')+'" style="--ec:'+e[2]+'"><h3>'+(i===4?'第13の星座':e[0]+'の星座')+'</h3><div class="muted small">'+e[1]+'</div>'+T.filter(t=>t.e===i).map(t=>'<div class="signrow"><span>'+t.s+'</span><b>'+t.z+'</b><span>'+t.t+'</span></div>').join('')+'</div>').join('')}
 
 function home(){
-screen('<section class="hero"><div class="orbit" aria-hidden="true"><span class="moon">☾</span><span class="s1">✦</span><span class="s2">✧</span></div><div class="eyebrow">LOVE ZODIAC 13</div><h1>愛の星座診断</h1><p class="muted">愛し方・愛され方・苦手な愛から、あなたの愛の形を見つけよう。</p><div class="route-grid"><button class="route-card" id="diagnosisMenu"><span class="route-icon" aria-hidden="true">✧</span><strong>愛の星座診断</strong><span>43問または80問で自分の愛情タイプを知る</span></button><button class="route-card" id="matchMenu"><span class="route-icon" aria-hidden="true">☍</span><strong>相性診断</strong><span>ふたりの愛の届き方を比較する</span></button></div>'+(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)?'<div class="actions"><button id="resume">途中の診断を再開</button></div>':'')+(state.result?'<div class="actions"><button id="last">前回の結果を見る</button></div>':'')+'</section><p class="notice">星座の象徴性を借りた独自の愛情類型です。生年月日は使用しません。</p>','home');
+screen('<section class="hero"><div class="orbit" aria-hidden="true"><span class="moon">☾</span><span class="s1">✦</span><span class="s2">✧</span></div><div class="eyebrow">LOVE ZODIAC 13</div><h1>愛の星座診断</h1><p class="muted">愛し方・愛され方・苦手な愛から、あなたの愛の形を見つけよう。</p><div class="route-grid"><button class="route-card" id="diagnosisMenu"><span class="route-icon" aria-hidden="true">✧</span><strong>愛の星座診断</strong><span>43問または80問で自分の愛情タイプを知る</span></button><button class="route-card" id="matchMenu"><span class="route-icon" aria-hidden="true">☍</span><strong>相性診断</strong><span>ふたりの愛の届き方を比較する</span></button></div>'+(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)?'<div class="actions"><button id="resume">途中の診断を再開</button></div>':'')+(state.result?'<div class="actions"><button id="last">前回の結果を見る</button></div>':'')+(state.updatedDraft?'<p class="notice">設問を更新しました。途中の診断は新しい設問で開始してください。以前の診断結果は引き続き確認できます。</p>':'')+'</section><p class="notice">星座の象徴性を借りた独自の愛情類型です。生年月日は使用しません。</p>','home');
 bind('diagnosisMenu',diagnosisMenu);bind('matchMenu',()=>compatibility());bind('resume',quiz);bind('last',result);
 }
 
@@ -270,7 +256,7 @@ function diagnosisMenu(){
 screen('<section class="hero diagnosis-choice"><h2>愛の星座診断</h2><p class="muted">診断方法を選んでください。</p><div class="diagnosis-grid"><button class="diagnosis-option primary" id="short"><strong>簡易診断</strong><span class="diagnosis-count">43<span>問</span></span><span class="diagnosis-time">約5分</span><small>まずは自分の愛情タイプを知りたい方へ</small></button><button class="diagnosis-option outline" id="long"><strong>じっくり診断</strong><span class="diagnosis-count">80<span>問</span></span><span class="diagnosis-time">約9分</span><small>より詳しい愛情傾向を知りたい方へ</small></button></div>'+(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)?'<div class="actions"><button id="resume">途中の診断を再開</button></div>':'')+'<div class="actions"><button class="outline" id="backHome">トップへ</button></div></section>','diagnosis');
 bind('short',()=>start('short'));bind('long',()=>start('long'));bind('resume',quiz);bind('backHome',home);
 }
-function start(mode){if(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)&&!confirm('途中の回答を破棄して新しい診断を始めますか？'))return;questions=makeQ(mode);state.mode=mode;state.answers=Array(questions.length).fill(null);state.pos=0;persist();quiz()}
+function start(mode){if(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)&&!confirm('途中の回答を破棄して新しい診断を始めますか？'))return;questions=makeQ(mode);state.mode=mode;state.itemRevision=2;state.updatedDraft=false;delete state.previousDraft;state.answers=Array(questions.length).fill(null);state.pos=0;persist();quiz()}
 
 
 const PAGE_SIZE=5;
@@ -290,7 +276,7 @@ function renderScale(q,i){const a=state.answers[i];return '<article class="quiz-
 function quiz(){
  const pages=quizPages(),p=currentPage(),indices=pages[p],offset=pages.slice(0,p).reduce((n,x)=>n+x.length,0),end=offset+indices.length,last=p===pages.length-1,priority=indices.every(i=>!!questions[i].ends);
  state.pos=indices[0];persist();
- screen('<section class="quiz"><div class="progressline"><span>Q'+(offset+1)+'–'+end+' / '+questions.length+'</span><span id="answeredCount"></span></div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+questions.length+'" aria-label="診断の進捗"><i></i></div>'+(priority?'<div class="priority-intro"><h3>最後に、どちらに近いか選んでください。</h3><p>左右の選択肢を比べて、自分に近い位置を選びます。どちらも同じくらいなら中央を選んでください。</p></div>':'')+'<div class="panel quiz-batch">'+indices.map(i=>renderScale(questions[i],i)).join('')+'<div class="spread"><button id="back" class="outline" '+(p===0?'disabled':'')+'>戻る</button><button id="next" class="primary">'+(last?'結果へ':'次へ')+'</button></div><div id="pageStatus" class="muted small center" role="status" style="margin-top:10px"></div></div><p class="muted small center">途中の回答はこの端末に保存されます。</p><div class="actions"><button id="pause" class="outline">中断してトップへ</button></div></section>','quiz');
+ screen('<section class="quiz"><div class="progressline"><span>Q'+(offset+1)+'–'+end+' / '+questions.length+'</span><span id="answeredCount"></span></div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+questions.length+'" aria-label="診断の進捗"><i></i></div>'+(priority?'<div class="priority-intro"><h3>最後に、どちらに近いか選んでください。</h3><p>左右の選択肢を比べて、自分に近い位置を選びます。どちらも同じくらいなら中央を選んでください。</p></div>':p===0?'<div class="panel quiz-instructions"><p>理想の自分ではなく、普段の自分を思い浮かべて答えてください。どれも大切だと思っても、どのくらい自然に行っているか、どのくらい強く感じるかを基準に選びましょう。</p></div>':'')+'<div class="panel quiz-batch">'+indices.map(i=>renderScale(questions[i],i)).join('')+'<div class="spread"><button id="back" class="outline" '+(p===0?'disabled':'')+'>戻る</button><button id="next" class="primary">'+(last?'結果へ':'次へ')+'</button></div><div id="pageStatus" class="muted small center" role="status" style="margin-top:10px"></div></div><p class="muted small center">途中の回答はこの端末に保存されます。</p><div class="actions"><button id="pause" class="outline">中断してトップへ</button></div></section>','quiz');
  document.querySelectorAll('[data-question]').forEach(input=>{
  const chooseCurrent=()=>choose(+input.dataset.question,+input.value);
  input.addEventListener('input',chooseCurrent);input.addEventListener('change',chooseCurrent);input.addEventListener('click',chooseCurrent);
@@ -333,12 +319,12 @@ function calculate(){
   const anyRankUnresolved=order.slice(0,3).some((i,j)=>order.slice(j+1).some(k=>cmp(i,k)===0));
   rank.push(order.slice(0,3));tie.push({topTied,mainUnresolved,anyRankUnresolved});
  }
- scores=s;ranks=rank;state.result={m:state.mode,q:questions.length,s,r:rank,tie,av5};persist();result();
+ scores=s;ranks=rank;state.result={m:state.mode,q:questions.length,itemRevision:2,s,r:rank,tie,av5};persist();result();
 }
 const pct=v=>Math.round(v/12*100);
 function rankNote(a,r){const t=r.tie?.[a];if(!t)return '';if(t.mainUnresolved)return '<p class="muted small">主タイプは同率・暫定表示です。</p>';if(t.topTied)return '<p class="muted small">基礎得点は同率。'+(r.m==='short'?'優先傾向':'回答の内訳・優先傾向')+'で主タイプを決定しました。</p>';if(t.anyRankUnresolved)return '<p class="muted small">同率の順位は暫定表示です。</p>';return ''}
 function rc(a,r){const id=r.r[a][0],t=T[id],c=E[t.e][2];return '<article class="resultcard" style="--ec:'+c+'"><div class="eyebrow">'+(a===0?'GIVE｜愛し方':'NEED｜愛され方')+'</div><div class="symbol">'+t.s+'</div><h3>'+t.z+'</h3><div class="type">'+t.t+'</div><p>'+(a===0?t.g:t.n)+'</p><div class="rank">'+r.r[a].map((i,j)=>'<div><span>'+['主タイプ','副タイプ','第3タイプ'][j]+'</span><b>'+T[i].z+'・'+T[i].t+'</b></div>').join('')+'</div>'+rankNote(a,r)+'</article>'}
-function result(){if(!state.result){home();return}const r=state.result;screen('<section><div class="center"><div class="eyebrow">YOUR LOVE ZODIAC</div><h2>あなたのふたつの星座</h2><p class="muted">'+(r.m==='short'?'簡易診断（'+(r.q||26)+'問）':'じっくり診断（'+(r.q||78)+'問）')+' の結果</p></div><div class="two" style="margin-top:20px">'+rc(0,r)+rc(1,r)+'</div><div class="panel"><h3>愛の価値観を深掘り</h3><p>あなたは「'+T[r.r[0][0]].g+'」ことで愛を表現し、「'+T[r.r[1][0]].n+'」を大切にする傾向があります。</p><p class="muted small">愛し方のヒント：'+T[r.r[0][0]].tip+'</p><p class="muted small">愛され方で不安になりやすいこと：'+T[r.r[1][0]].fear+'</p></div>'+moments(r)+'<div class="panel"><h3>13類型の分布</h3><div class="switch"><button data-tab="0" class="active">愛し方</button><button data-tab="1">愛され方</button></div><div id="profile"></div><p class="muted small">得点は各類型の回答を0〜100に換算したもの。高得点ほどその価値観を重視する傾向です。基礎得点が同じ場合は回答内の補助情報で順位を調整します。それでも区別できない場合は便宜上の表示順となります。</p></div>'+lowest(r)+translations(r)+'<div class="panel"><h3>結果を共有する</h3><p class="muted small">第1位の愛し方・愛され方を相手に伝えるだけで相性診断できます。</p><div class="actions"><button class="primary" id="copytext">第1位の結果をコピー</button><button id="matchResult" class="outline">相性診断へ</button></div><div class="message" id="copymsg" role="status"></div></div><div class="actions"><button id="again">もう一度診断する</button><button id="tohome" class="outline">トップへ</button></div></section>','result');tab=0;drawProfile();initInsights(r);document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(c=>c.classList.toggle('active',c===b));drawProfile()});bind('copytext',()=>copy('LOVE ZODIAC 13｜愛の星座診断\n愛し方：'+T[r.r[0][0]].z+'（'+T[r.r[0][0]].t+'）\n愛され方：'+T[r.r[1][0]].z+'（'+T[r.r[1][0]].t+'）'));bind('matchResult',()=>compatibility([r.r[0][0],r.r[1][0],'','']));bind('again',diagnosisMenu);bind('tohome',home)}
+function result(){if(!state.result){home();return}const r=state.result;screen('<section><div class="center"><div class="eyebrow">YOUR LOVE ZODIAC</div><h2>あなたのふたつの星座</h2><p class="muted">'+(r.m==='short'?'簡易診断（'+(r.q||26)+'問）':'じっくり診断（'+(r.q||78)+'問）')+' の結果'+(r.itemRevision===2?'':'（旧設問版）')+'</p></div><div class="two" style="margin-top:20px">'+rc(0,r)+rc(1,r)+'</div><div class="panel"><h3>愛の価値観を深掘り</h3><p>あなたは「'+T[r.r[0][0]].g+'」ことで愛を表現し、「'+T[r.r[1][0]].n+'」を大切にする傾向があります。</p><p class="muted small">愛し方のヒント：'+T[r.r[0][0]].tip+'</p><p class="muted small">愛され方で不安になりやすいこと：'+T[r.r[1][0]].fear+'</p></div>'+moments(r)+'<div class="panel"><h3>13類型の分布</h3><div class="switch"><button data-tab="0" class="active">愛し方</button><button data-tab="1">愛され方</button></div><div id="profile"></div><p class="muted small">得点は各類型の回答を0〜100に換算したもの。高得点ほどその価値観を重視する傾向です。基礎得点が同じ場合は回答内の補助情報で順位を調整します。それでも区別できない場合は便宜上の表示順となります。</p></div>'+lowest(r)+translations(r)+'<div class="panel"><h3>結果を共有する</h3><p class="muted small">第1位の愛し方・愛され方を相手に伝えるだけで相性診断できます。</p><div class="actions"><button class="primary" id="copytext">第1位の結果をコピー</button><button id="matchResult" class="outline">相性診断へ</button></div><div class="message" id="copymsg" role="status"></div></div><div class="actions"><button id="again">もう一度診断する</button><button id="tohome" class="outline">トップへ</button></div></section>','result');tab=0;drawProfile();initInsights(r);document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(c=>c.classList.toggle('active',c===b));drawProfile()});bind('copytext',()=>copy('LOVE ZODIAC 13｜愛の星座診断\n愛し方：'+T[r.r[0][0]].z+'（'+T[r.r[0][0]].t+'）\n愛され方：'+T[r.r[1][0]].z+'（'+T[r.r[1][0]].t+'）'));bind('matchResult',()=>compatibility([r.r[0][0],r.r[1][0],'','']));bind('again',diagnosisMenu);bind('tohome',home)}
 function drawProfile(){let s=state.result.s[tab],h=T.map((t,i)=>'<div class="barrow" style="--ec:'+E[t.e][2]+'"><span>'+t.s+' '+t.z+'</span><div class="track" aria-label="'+t.t+' '+pct(s[i])+'点"><i style="width:'+pct(s[i])+'%"></i></div><span class="score">'+pct(s[i])+'</span></div>').join('');h+='<h3 style="margin-top:22px">元素別の傾向</h3>'+E.map((e,i)=>{const arr=T.map((t,j)=>t.e===i?s[j]:null).filter(v=>v!==null);let v=pct(arr.reduce((a,b)=>a+b,0)/arr.length);return '<div class="barrow" style="--ec:'+e[2]+'"><span>'+(i===4?'独立・特権':e[0]+'の星座')+'</span><div class="track"><i style="width:'+v+'%"></i></div><span class="score">'+v+'</span></div>'}).join('');document.getElementById('profile').innerHTML=h}
 function valid(r){return !!r&&['short','long'].includes(r.m)&&Array.isArray(r.s)&&r.s.length===2&&Array.isArray(r.r)&&r.r.length===2&&r.s.every((s,a)=>Array.isArray(s)&&s.length===13&&s.every(v=>typeof v==='number'&&Number.isInteger(v*2)&&v>=0&&v<=12)&&Array.isArray(r.r[a])&&r.r[a].length===3&&new Set(r.r[a]).size===3&&r.r[a].every(i=>Number.isInteger(i)&&i>=0&&i<13)&&r.r[a].every((i,j)=>j===0||s[r.r[a][j-1]]>=s[i])&&s[r.r[a][2]]>=Math.max(...s.filter((_,i)=>!r.r[a].includes(i))))}
 async function copy(s){const msg=document.getElementById('copymsg');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s)}else{let t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();if(!ok)throw Error()}if(msg)msg.textContent='コピーしました。'}catch(e){if(msg)msg.textContent='自動コピーできませんでした。上の結果を手動で共有してください。'}}
