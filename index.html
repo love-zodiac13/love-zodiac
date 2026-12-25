@@ -89,6 +89,19 @@
 @media(max-width:700px){.book-grid{grid-template-columns:1fr;gap:8px}.book-tile{min-height:68px;padding:10px 14px}.book-tile .book-symbol{width:40px;height:40px;font-size:25px}.book-tile .book-title b{font-size:16px}.book-tile .book-title small{font-size:12px}.book-profile .book-axis{grid-template-columns:1fr 1fr}.book-profile .axis{padding:13px}.book-profile .panel{padding:15px}.book-hero{padding:21px 14px}}
 @media(max-width:350px){.book-profile .book-axis{grid-template-columns:1fr}}
 
+
+.diagnosis-choice{padding:20px 0 28px}
+.diagnosis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px;margin:28px auto 0}
+.diagnosis-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:214px;padding:24px 16px;border-radius:20px;text-align:center}
+.diagnosis-option strong{font-size:22px;font-weight:700;line-height:1.4}
+.diagnosis-count{font-family:Georgia,serif;font-size:47px;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:5px}
+.diagnosis-count span{font-family:inherit;font-size:19px;margin-left:4px}
+.diagnosis-time{font-size:15px}
+.diagnosis-option small{font-size:13px;line-height:1.6;margin-top:5px;opacity:.85}
+.diagnosis-option.outline{border-color:var(--line);background:#24283e}
+.diagnosis-option.outline .diagnosis-count{color:var(--gold)}
+.diagnosis-option.outline small{color:var(--muted)}
+@media(max-width:600px){.diagnosis-choice{padding-top:10px}.diagnosis-grid{grid-template-columns:1fr;gap:12px;margin-top:20px}.diagnosis-option{min-height:165px;padding:17px 12px;gap:4px}.diagnosis-option strong{font-size:20px}.diagnosis-count{font-size:40px}.diagnosis-option small{font-size:12px}}
 </style></head>
 <body>
 <header><button class="brand" id="homeBtn">✧ LOVE ZODIAC 13</button><div class="nav"><button id="matchBtn">相性</button><button id="typesBtn">図鑑</button><button id="resultBtn" hidden>結果</button></div></header>
@@ -214,8 +227,9 @@ function home(){
 screen('<section class="hero"><div class="orbit" aria-hidden="true"><span class="moon">☾</span><span class="s1">✦</span><span class="s2">✧</span></div><div class="eyebrow">LOVE ZODIAC 13</div><h1>愛の星座診断</h1><p class="muted">愛し方・愛され方・苦手な愛から、あなたの愛の形を見つけよう。</p><div class="route-grid"><button class="route-card" id="diagnosisMenu"><span class="route-icon" aria-hidden="true">✧</span><strong>愛の星座診断</strong><span>43問または91問で自分の愛情タイプを知る</span></button><button class="route-card" id="matchMenu"><span class="route-icon" aria-hidden="true">☍</span><strong>相性診断</strong><span>ふたりの愛の届き方を比較する</span></button></div>'+(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)?'<div class="actions"><button id="resume">途中の診断を再開</button></div>':'')+(state.result?'<div class="actions"><button id="last">前回の結果を見る</button></div>':'')+'</section><p class="notice">星座の象徴性を借りた独自の愛情類型です。生年月日は使用しません。</p>','home');
 bind('diagnosisMenu',diagnosisMenu);bind('matchMenu',()=>compatibility());bind('resume',quiz);bind('last',result);
 }
+
 function diagnosisMenu(){
-screen('<section class="hero"><div class="eyebrow">LOVE ZODIAC 13</div><h2>愛の星座診断</h2><p class="muted">回答に基づいて、愛し方・愛され方・苦手な愛を読み解きます。</p><div class="hero-actions"><button class="primary" id="short">簡易診断<small>43問・約5分</small></button><button class="outline" id="long">じっくり診断<small>91問・約10分</small></button></div>'+(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)?'<div class="actions"><button id="resume">途中の診断を再開</button></div>':'')+'</section><div class="two"><div class="axis"><h3>愛し方</h3><p class="muted">相手に自然に届けたい愛情。</p></div><div class="axis need"><h3>愛され方</h3><p class="muted">相手から受け取りたい愛情。</p></div></div><div class="panel"><h3>苦手な愛</h3><p class="muted">受け取ると負担になることがある愛情表現。</p></div><div class="actions"><button class="outline" id="backHome">トップへ</button></div>','diagnosis');
+screen('<section class="hero diagnosis-choice"><h2>愛の星座診断</h2><p class="muted">診断方法を選んでください。</p><div class="diagnosis-grid"><button class="diagnosis-option primary" id="short"><strong>簡易診断</strong><span class="diagnosis-count">43<span>問</span></span><span class="diagnosis-time">約5分</span><small>まずは自分の愛情タイプを知りたい方へ</small></button><button class="diagnosis-option outline" id="long"><strong>じっくり診断</strong><span class="diagnosis-count">91<span>問</span></span><span class="diagnosis-time">約10分</span><small>より詳しい愛情傾向を知りたい方へ</small></button></div>'+(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)?'<div class="actions"><button id="resume">途中の診断を再開</button></div>':'')+'<div class="actions"><button class="outline" id="backHome">トップへ</button></div></section>','diagnosis');
 bind('short',()=>start('short'));bind('long',()=>start('long'));bind('resume',quiz);bind('backHome',home);
 }
 function start(mode){if(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)&&!confirm('途中の回答を破棄して新しい診断を始めますか？'))return;questions=makeQ(mode);state.mode=mode;state.answers=Array(questions.length).fill(null);state.pos=0;persist();quiz()}
