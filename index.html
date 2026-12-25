@@ -13,6 +13,36 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .insight-detail{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.insight-detail summary{cursor:pointer;font-weight:700;color:var(--ec,var(--ink));padding:6px 2px;line-height:1.6}.insight-detail summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.insight-list{margin:4px 0 0;padding-left:19px;font-size:14px}.insight-tone{border-radius:12px;background:#a2cde511;border-left:3px solid var(--air);padding:13px 15px;margin-top:12px}.insight-tone.doubt{background:#e6afd912;border-left-color:var(--special)}.insight-tone>b{color:var(--air)}.insight-tone.doubt>b{color:var(--special)}.low-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.low-chips span{border:1px solid var(--line);background:#1b1e33;border-radius:8px;padding:6px 9px;font-size:13px;color:var(--ec)}.low-chips b{color:var(--ink);margin-left:4px}.av-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(135px,auto);align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.av-row span span{display:block;line-height:1.5}.av-row b{font-size:14px}.av-row select,.trans-select{font:inherit;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--ink);background:#171a2e;font-size:14px}.trans-select{width:100%;margin:8px 0 12px}.translation{background:#191d31;border:1px solid var(--line);border-radius:14px;padding:16px;margin:8px 0}.translation .quote{border-radius:8px;background:#302c44;padding:9px 12px;font-size:15px;margin:5px 0}.translation .translated{background:#37433f;border-left:3px solid var(--earth)}.direction-insight{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}.conflict+.conflict{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.conflict p{margin-top:5px}.direction-insight h3{color:var(--gold)}@media(max-width:450px){.av-row{grid-template-columns:1fr;gap:5px}.av-row select{width:100%}.insight-tone{padding:11px}.translation{padding:12px}}
+
+/* Five-question pages: an original, five-stop constellation scale. */
+.quiz .progress{margin-bottom:14px}
+.quiz-batch{padding:8px 24px 20px;margin-top:12px}
+.quiz-item{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.quiz-item:last-child{border-bottom:0}
+.quiz-item h2{font-family:inherit;font-size:clamp(17px,3.7vw,22px);line-height:1.55;font-weight:600;overflow-wrap:anywhere}
+.quiz-scale{margin:14px 0 0}
+.scale-labels{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.45}
+.scale-labels span:last-child{text-align:right;color:#f1cf91}
+.scale-labels span:first-child{color:#b8c4ed}
+.scale-control{position:relative;height:48px;display:flex;align-items:center}
+.scale-stars{position:absolute;left:14px;right:14px;top:50%;height:6px;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.scale-stars::before{content:'';position:absolute;inset:1px 0;background:linear-gradient(90deg,#8996c2,#5c607a 50%,#cbb180);border-radius:8px}
+.scale-stars i{position:relative;width:7px;height:7px;border-radius:50%;background:#d3c9b6;box-shadow:0 0 0 2px #24273d;transform:translateX(-50%)}
+.scale-stars i:last-child{transform:translateX(50%)}
+.quiz-scale input[type=range]{appearance:none;-webkit-appearance:none;position:relative;display:block;width:100%;height:44px;background:transparent;border:0;border-radius:12px;padding:0;margin:0;cursor:pointer;touch-action:pan-y;accent-color:var(--gold)}
+.quiz-scale input[type=range]::-webkit-slider-runnable-track{height:6px;background:transparent}
+.quiz-scale input[type=range]::-moz-range-track{height:6px;background:transparent}
+.quiz-scale input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border:2px solid #aab2ca;border-radius:50%;background:#25283f;margin-top:-11px;box-shadow:0 0 0 4px #ffffff09}
+.quiz-scale input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid #aab2ca;border-radius:50%;background:#25283f;box-shadow:0 0 0 4px #ffffff09}
+.quiz-scale.answered input[type=range]::-webkit-slider-thumb{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px #f1cf9124}
+.quiz-scale.answered input[type=range]::-moz-range-thumb{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px #f1cf9124}
+.scale-current{display:block;text-align:center;min-height:20px;font-size:12px;line-height:1.5;color:var(--muted)}
+.quiz-scale.answered .scale-current{color:var(--gold)}
+.quiz-batch .spread{margin-top:14px}
+.quiz-batch .spread button{min-height:46px}
+.quiz-batch .spread .primary{min-width:136px}
+@media(max-width:600px){.quiz-batch{padding:5px 16px 16px}.quiz-item{padding:18px 0 13px}.quiz-item h2{font-size:17px}.scale-labels{font-size:11px}.quiz-scale{margin-top:10px}}
+
 </style></head>
 <body>
 <header><button class="brand" id="homeBtn">✧ LOVE ZODIAC 13</button><div class="nav"><button id="typesBtn">13星座</button><button id="resultBtn" hidden>結果</button></div></header>
@@ -103,12 +133,45 @@ function home(){
 screen('<section class="hero"><div class="orbit" aria-hidden="true"><span class="moon">☾</span><span class="s1">✦</span><span class="s2">✧</span></div><div class="eyebrow">LOVE ZODIAC 13</div><h1>あなたの愛の<br>星座タイプは？</h1><p class="muted">何を与えるときに愛を感じ、何を受け取るときに愛されていると感じる？<br>ふたつの星座から、あなたの愛の形を見つけよう。</p><div class="hero-actions"><button class="primary" id="short">簡易診断<small>26問・約3分</small></button><button class="outline" id="long">じっくり診断<small>78問・約8分</small></button></div>'+(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)?'<div class="actions"><button id="resume">途中の診断を再開</button></div>':'')+(state.result?'<div class="actions"><button id="last">前回の結果を見る</button></div>':'')+'</section><div class="two"><div class="axis"><div class="eyebrow">GIVE</div><h3>愛し方</h3><p class="muted">相手に何を与えたいか。あなたが自然に選ぶ愛情表現。</p></div><div class="axis need"><div class="eyebrow">NEED</div><h3>愛され方</h3><p class="muted">相手から何を受け取りたいか。あなたが大切にする愛情の価値観。</p></div></div><h2 class="sectiontitle" id="types">愛の13星座</h2><div class="element-grid">'+elementGroups()+'</div><p class="notice">従来の星座の象徴性を借りた独自の類型です。生年月日は使用しません。</p>','home');
 bind('short',()=>start('short'));bind('long',()=>start('long'));bind('resume',()=>quiz());bind('last',()=>result());}
 function start(mode){if(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)&&!confirm('途中の回答を破棄して新しい診断を始めますか？'))return;questions=makeQ(mode);state.mode=mode;state.answers=Array(questions.length).fill(null);state.pos=0;persist();quiz()}
-function quiz(){let p=state.pos,q=questions[p],a=state.answers[p];let end=p===questions.length-1;
-screen('<section class="quiz"><div class="progressline"><span>'+(q.a===0?'GIVE｜愛し方':'NEED｜愛され方')+'</span><span>Q'+(p+1)+' / '+questions.length+'</span></div><div class="progress" role="progressbar" aria-valuenow="'+(p+1)+'" aria-valuemax="'+questions.length+'" aria-label="診断の進捗"><i style="width:'+((p+1)/questions.length*100)+'%"></i></div><div class="panel"><div class="question"><div class="eyebrow">'+(q.a===0?'相手に与えたい愛':'相手から受け取りたい愛')+'</div><h2>'+q.text+'</h2></div><div class="likert" role="group" aria-label="回答を選択">'+labels.map((l,i)=>'<button class="choice '+(a===i?'selected':'')+'" aria-pressed="'+(a===i)+'" data-val="'+i+'"><span class="dot"></span>'+l+'<span class="num">'+(i+1)+'</span></button>').join('')+'</div><div class="spread"><button id="back" class="outline" '+(p===0?'disabled':'')+'>戻る</button><button id="next" class="primary" '+(a===null?'disabled':'')+'>'+(end?'結果へ':'次の質問')+'</button></div></div><p class="muted small center">途中の回答はこの端末に保存されます。理想よりも、自分の素直な気持ちで答えてください。</p><div class="actions"><button id="pause" class="outline">中断してトップへ</button></div></section>','quiz');
-document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.val)));
-bind('back',()=>{state.pos--;persist();quiz()});bind('next',advance);bind('pause',home)}
-function choose(n){state.answers[state.pos]=n;persist();document.querySelectorAll('.choice').forEach(b=>{b.classList.toggle('selected',+b.dataset.val===n);b.setAttribute('aria-pressed',String(+b.dataset.val===n))});document.getElementById('next').disabled=false}
-function advance(){if(state.answers[state.pos]===null)return;if(state.pos<questions.length-1){state.pos++;persist();quiz()}else{const missing=state.answers.indexOf(null);if(missing!==-1){state.pos=missing;quiz();return}calculate()}}
+
+const PAGE_SIZE=5;
+function pageStart(){return Math.floor(state.pos/PAGE_SIZE)*PAGE_SIZE}
+function pageEnd(){return Math.min(pageStart()+PAGE_SIZE,questions.length)}
+function renderScale(q,i){const a=state.answers[i];return '<article class="quiz-item"><h2 id="question-'+i+'">'+q.text+'</h2><div class="quiz-scale '+(a===null?'':'answered')+'" data-scale="'+i+'"><div class="scale-labels" aria-hidden="true"><span>当てはまらない</span><span>当てはまる</span></div><div class="scale-control"><div class="scale-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><input type="range" min="0" max="4" step="1" value="'+(a??2)+'" data-question="'+i+'" aria-labelledby="question-'+i+'" aria-valuetext="'+(a===null?'未回答':labels[a])+'"></div><output class="scale-current" aria-live="polite">'+(a===null?'選択してください':labels[a])+'</output></div></article>'}
+function quiz(){
+let p=pageStart(),e=pageEnd(),last=e===questions.length;
+state.pos=p;persist();
+screen('<section class="quiz"><div class="progressline"><span>Q'+(p+1)+'–'+e+' / '+questions.length+'</span><span id="answeredCount"></span></div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+questions.length+'" aria-label="診断の進捗"><i></i></div><div class="panel quiz-batch">'+questions.slice(p,e).map((q,j)=>renderScale(q,p+j)).join('')+'<div class="spread"><button id="back" class="outline" '+(p===0?'disabled':'')+'>戻る</button><button id="next" class="primary">'+(last?'結果へ':'次へ')+'</button></div><div id="pageStatus" class="muted small center" role="status" style="margin-top:10px"></div></div><p class="muted small center">途中の回答はこの端末に保存されます。</p><div class="actions"><button id="pause" class="outline">中断してトップへ</button></div></section>','quiz');
+document.querySelectorAll('[data-question]').forEach(input=>{
+const chooseCurrent=()=>choose(+input.dataset.question,+input.value);
+input.addEventListener('input',chooseCurrent);
+input.addEventListener('change',chooseCurrent);
+input.addEventListener('click',chooseCurrent);
+input.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();chooseCurrent()}});
+});
+bind('back',()=>{state.pos=Math.max(0,p-PAGE_SIZE);persist();quiz()});bind('next',advance);bind('pause',home);updateQuizProgress();
+}
+function updateQuizProgress(){
+const answered=state.answers.filter(v=>v!==null).length;
+const progress=document.querySelector('.quiz .progress');
+progress.setAttribute('aria-valuenow',String(answered));progress.querySelector('i').style.width=(answered/questions.length*100)+'%';
+document.getElementById('answeredCount').textContent=answered+' / '+questions.length+' 回答済み';
+const remaining=state.answers.slice(pageStart(),pageEnd()).filter(v=>v===null).length;
+document.getElementById('next').disabled=remaining>0;
+document.getElementById('pageStatus').textContent=remaining?'あと'+remaining+'問回答してください。':'';
+}
+function choose(i,n){
+if(!Number.isInteger(i)||i<pageStart()||i>=pageEnd()||!Number.isInteger(n)||n<0||n>4)return;
+state.answers[i]=n;persist();
+const box=document.querySelector('[data-scale="'+i+'"]'),input=box.querySelector('input');
+box.classList.add('answered');input.value=n;input.setAttribute('aria-valuetext',labels[n]);box.querySelector('output').textContent=labels[n];
+updateQuizProgress();
+}
+function advance(){
+if(state.answers.slice(pageStart(),pageEnd()).some(v=>v===null))return;
+if(pageEnd()<questions.length){state.pos=pageEnd();persist();quiz();return}
+const missing=state.answers.indexOf(null);if(missing!==-1){state.pos=missing;persist();quiz();return}calculate();
+}
 function calculate(){scores=[Array(13).fill(0),Array(13).fill(0)];questions.forEach((q,j)=>scores[q.a][q.i]+=state.answers[j]*(state.mode==='short'?3:1));ranks=[[],[]];resolveRanks(0)}
 function resolveRanks(a){if(a===2){state.result={m:state.mode,s:scores,r:ranks};persist();result();return}if(ranks[a].length===3){resolveRanks(a+1);return}const remaining=scores[a].map((v,i)=>({v,i})).filter(x=>!ranks[a].includes(x.i));const best=Math.max(...remaining.map(x=>x.v));const ties=remaining.filter(x=>x.v===best).map(x=>x.i);if(ties.length===1){ranks[a].push(ties[0]);resolveRanks(a);return}
 const k=ranks[a].length+1;screen('<section class="quiz"><div class="eyebrow">'+(a===0?'GIVE｜愛し方':'NEED｜愛され方')+'</div><h2 class="sectiontitle">同点のタイプがあります</h2><p class="muted">第'+k+'位として、より自分に近い愛の価値観を選んでください。</p><div class="tiechoices">'+ties.map(i=>'<button data-tie="'+i+'" style="--ec:'+E[T[i].e][2]+'"><span class="ts">'+T[i].s+'</span><span><b>'+T[i].z+'｜'+T[i].t+'</b><br><span class="muted small">'+(a===0?T[i].g:T[i].n)+'</span></span></button>').join('')+'</div><div class="actions"><button id="reanswer" class="outline">回答を見直す</button></div></section>','tie');document.querySelectorAll('[data-tie]').forEach(b=>b.onclick=()=>{ranks[a].push(+b.dataset.tie);resolveRanks(a)});bind('reanswer',()=>{state.pos=questions.length-1;quiz()})}
@@ -124,6 +187,6 @@ function direction(giver,receiver){let weights=[3,2,1],total=0;let rows=receiver
 function compare(){const other=decode(document.getElementById('partner').value),el=document.getElementById('comparison');if(!other){el.innerHTML='<p class="error">コードの形式が正しくありません。相手の結果画面から共有コードをコピーしてください。</p>';return}const r=state.result,a=direction(r,other),b=direction(other,r);
 const desc=(m)=>m===null?'判定なし':m+'%';let label=a.score===null||b.score===null?'求める愛の得点が不足しています':a.score>=75&&b.score>=75?'相互充足の傾向':Math.abs(a.score-b.score)>=25?'片側に偏りがある傾向':a.score<50&&b.score<50?'すれ違いに注意':'互いの違いを知る余地あり';const list=x=>'<ul class="matchlist">'+x.rows.map(({i,v})=>'<li><span>'+T[i].z+' '+T[i].t+'</span><b>'+v+'%</b></li>').join('')+'</ul>';
 el.innerHTML='<div class="comparison"><div class="metric"><span class="small">あなたから相手へ</span><strong>'+desc(a.score)+'</strong><span class="small muted">相手が求める愛</span>'+list(a)+'</div><div class="metric"><span class="small">相手からあなたへ</span><strong>'+desc(b.score)+'</strong><span class="small muted">あなたが求める愛</span>'+list(b)+'</div></div><div class="notice"><b>'+label+'</b><br>求める愛の上位3類型を3・2・1で重み付けし、相手の愛し方の得点を照合した試作指標です。関係の良し悪しや将来を予測するものではありません。得点の低い類型は、話し合いのきっかけにしてください。</div>'+directionalInsight(r,other,'あなたの愛が相手へ届くとき',false)+directionalInsight(other,r,'相手の愛があなたへ届くとき',true)+(r.m!==other.m?'<p class="small muted">簡易版とじっくり版の比較は参考値です。</p>':'')}
-document.addEventListener('keydown',e=>{if(view!=='quiz'||['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName)&&e.key==='Enter')return;if(/^[1-5]$/.test(e.key)){choose(+e.key-1)}else if(e.key==='Enter'&&state.answers[state.pos]!==null){advance()}});
+
 bind('homeBtn',home);bind('typesBtn',()=>{home();document.getElementById('types').scrollIntoView({behavior:'smooth'})});bind('resultBtn',result);load();persist();home();
 </script></body></html>
