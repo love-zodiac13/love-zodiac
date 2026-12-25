@@ -54,6 +54,41 @@
 .book-group{margin-top:27px}.book-group h3{color:var(--ec);font-size:20px}.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.book-card{border:1px solid var(--line);border-radius:15px;background:#22263d;overflow:hidden;min-width:0}.book-card summary{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;list-style:none}.book-card summary::-webkit-details-marker{display:none}.book-card summary::after{content:'+';margin-left:auto;color:var(--muted);font-size:20px}.book-card[open] summary::after{content:'−'}.book-card .book-symbol{color:var(--ec);font-size:35px;line-height:1.4;flex-shrink:0}.book-title b{font-size:18px;display:block;color:var(--ec)}.book-title small{font-size:13px;color:var(--muted)}.book-body{padding:0 16px 16px;border-top:1px solid var(--line)}.book-body h4{margin:14px 0 3px;font-size:14px;color:var(--ec)}.book-body p{margin-top:4px;font-size:14px}.book-body ul{margin-top:5px}
 @media(max-width:650px){.route-grid{grid-template-columns:1fr;gap:10px}.route-card{min-height:0;padding:16px;display:grid;grid-template-columns:37px 1fr;gap:2px 10px}.route-icon{grid-row:span 2;align-self:center}.route-card strong{font-size:17px}.match-form .two,.book-grid{grid-template-columns:1fr}.person-card,.match-direction{padding:15px}.book-card summary{padding:14px}.pair-type b{font-size:14px}}
 
+
+/* Guide: uniform browse cards lead to a separate full-width type profile. */
+.book-group{margin-top:22px}
+.book-group-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.book-group-heading h3{font-size:19px}
+.book-group-heading p{margin:0;font-size:13px;color:var(--muted)}
+.book-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:10px;margin-top:0}
+.book-tile{display:flex;position:relative;align-items:center;gap:12px;min-height:93px;width:100%;padding:14px 12px;background:#23273e;text-align:left;border-radius:15px;border:1px solid color-mix(in srgb,var(--ec) 32%,var(--line));transition:background .15s,border-color .15s;overflow:hidden}
+.book-tile:hover{background:#31364e;border-color:var(--ec)}
+.book-tile .book-symbol{display:grid;place-items:center;width:45px;height:45px;flex-shrink:0;border-radius:50%;background:color-mix(in srgb,var(--ec) 10%,#20243b);color:var(--ec);font-size:28px;line-height:1}
+.book-tile .book-title{min-width:0;flex:1}
+.book-tile .book-title b{color:var(--ec);font-size:16px;line-height:1.35}
+.book-tile .book-title small{display:block;margin-top:3px;line-height:1.3;font-size:12px}
+.book-tile .book-arrow{font-size:22px;color:var(--ec);flex-shrink:0}
+.book-group.special .book-grid{grid-template-columns:1fr}
+.book-group.special .book-tile{max-width:100%}
+.book-profile{max-width:760px;margin:auto}
+.book-profile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px}
+.book-profile-top button{padding:9px 13px;font-size:13px}
+.book-hero{border:1px solid color-mix(in srgb,var(--ec) 50%,var(--line));background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--ec) 16%,#22263d),#20243b 80%);border-radius:22px;padding:26px 20px;text-align:center}
+.book-hero .book-symbol{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 12px;border:1px solid color-mix(in srgb,var(--ec) 70%,transparent);border-radius:50%;font-size:58px;color:var(--ec);line-height:1}
+.book-hero h2{color:var(--ec);margin:0;font-size:clamp(28px,5vw,39px)}
+.book-hero .book-subtitle{font-size:16px;color:var(--ink);margin-top:3px}
+.book-hero .book-summary{color:var(--muted);font-size:14px;max-width:500px;margin:12px auto 0}
+.book-axis{margin-top:14px;gap:12px}
+.book-axis .axis h3,.book-profile .panel h3{color:var(--ec);font-size:17px}
+.book-axis .axis p{margin-top:8px;color:var(--ink)}
+.book-profile .panel{margin-top:14px;padding:18px}
+.book-profile .panel ul{margin-top:8px}
+.book-profile .panel p{font-size:14px}
+.book-profile-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.book-profile-nav button{padding:12px 8px;text-align:center;font-size:13px}
+@media(max-width:700px){.book-grid{grid-template-columns:1fr;gap:8px}.book-tile{min-height:68px;padding:10px 14px}.book-tile .book-symbol{width:40px;height:40px;font-size:25px}.book-tile .book-title b{font-size:16px}.book-tile .book-title small{font-size:12px}.book-profile .book-axis{grid-template-columns:1fr 1fr}.book-profile .axis{padding:13px}.book-profile .panel{padding:15px}.book-hero{padding:21px 14px}}
+@media(max-width:350px){.book-profile .book-axis{grid-template-columns:1fr}}
+
 </style></head>
 <body>
 <header><button class="brand" id="homeBtn">✧ LOVE ZODIAC 13</button><div class="nav"><button id="matchBtn">相性</button><button id="typesBtn">図鑑</button><button id="resultBtn" hidden>結果</button></div></header>
@@ -262,10 +297,22 @@ function matchClass(g,n){return g===n?'exact':T[g].e===T[n].e?'element':'differe
 function pairType(i,subtitle){const t=T[i];return '<div class="pair-type" style="--ec:'+E[t.e][2]+'"><span class="small muted">'+subtitle+'</span><span class="pair-symbol">'+t.s+'</span><b>'+t.z+'</b><span class="small muted">'+t.t+'</span></div>'}
 function matchDirection(g,n,title){const c=matchClass(g,n),giver=T[g],need=T[n],conflict=CONFLICTS[g+','+n];const label={exact:'愛情タイプが一致',element:'元素の共通性あり',different:'愛情タイプが異なる'}[c];let explanation=c==='exact'?'届けたい愛と受け取りたい愛が一致しています。具体的に嬉しい行動や頻度を確かめると、より理解しやすくなります。':c==='element'?'同じ元素に属していますが、具体的な愛情表現は異なります。共通する価値観を手がかりに、相手が何を求めているか話してみましょう。':'届ける愛と求める愛の第一候補が異なります。愛情がないと判断するのではなく、伝え方の違いとして考えてみましょう。';return '<article class="match-direction"><h3>'+title+'</h3><span class="match-badge">'+label+'</span><div class="match-pair">'+pairType(g,'届けたい愛')+'<span class="pair-arrow" aria-hidden="true">→</span>'+pairType(n,'求めたい愛')+'</div><p><b>届け方：</b>'+giver.g+'<br><b>受け取り方：</b>'+need.n+'</p><p class="small">'+explanation+'</p>'+(conflict?'<div class="insight-tone doubt"><b>すれ違いの可能性</b><p>'+conflict[0]+'</p><p class="small"><b>調整のヒント：</b>'+conflict[1]+'</p></div>':'<div class="insight-tone"><b>話し合いのヒント</b><p>'+INSIGHTS[n].ask+'</p></div>')+'<details class="insight-detail"><summary>送り手の愛情表現を読み解く</summary>'+translateCard(g)+'</details></article>'}
 function matchReport([ag,an,bg,bn]){const a=matchClass(ag,bn),b=matchClass(bg,an);let title=a==='exact'&&b==='exact'?'お互いの第一希望が一致':a==='exact'||b==='exact'?'片方向に第一希望の一致あり':a==='element'||b==='element'?'共通する元素から理解を深める':'愛情表現の違いを理解する';return '<div class="match-summary"><h3>'+title+'</h3><p class="muted small">第1位の4タイプから見た比較です。実際の愛情の強さや相性の良し悪しを判定するものではありません。点数化せず、ふたりの方向別に見ていきます。</p></div>'+matchDirection(ag,bn,'あなたから相手へ')+matchDirection(bg,an,'相手からあなたへ')}
-function typebook(){
- const card=(t,i)=>{const v=INSIGHTS[i];return '<details class="book-card" style="--ec:'+E[t.e][2]+'"><summary><span class="book-symbol">'+t.s+'</span><span class="book-title"><b>'+t.z+'</b><small>'+t.t+'</small></span></summary><div class="book-body"><h4>愛し方</h4><p>'+t.g+'</p><h4>愛され方</h4><p>'+t.n+'</p><h4>愛を感じる瞬間</h4>'+ul(v.yes)+'<h4>愛を疑いやすい瞬間</h4>'+ul(v.no)+'<h4>相手によって負担になりうる表現</h4><p>'+v.av+'</p><h4>関係を深めるヒント</h4><p>'+t.tip+'</p></div></details>'};
- const groups=E.map((e,j)=>'<section class="book-group" style="--ec:'+e[2]+'"><h3>'+(j===4?'第13の星座':e[0]+'の星座')+'</h3><p class="muted small">'+e[1]+'</p><div class="book-grid">'+T.map((t,i)=>t.e===j?card(t,i):'').join('')+'</div></section>').join('');
- screen('<section><div class="screen-heading"><div class="eyebrow">ZODIAC GUIDE</div><h2>愛の13タイプ図鑑</h2><p class="muted">星座を開くと愛情表現や、愛を感じる瞬間を確認できます。</p></div>'+groups+'<p class="notice">各星座の特徴は愛情の傾向を考えるためのヒントです。同じタイプでも個人差があります。</p><div class="actions"><button class="outline" id="bookHome">トップへ</button></div></section>','book');bind('bookHome',home);
+
+let bookScroll=0;
+function typebook(restore=false){
+ const card=(t,i)=>'<button class="book-tile" data-book-type="'+i+'" style="--ec:'+E[t.e][2]+'" aria-label="'+t.z+' '+t.t+'の詳細を見る"><span class="book-symbol" aria-hidden="true">'+t.s+'</span><span class="book-title"><b>'+t.z+'</b><small>'+t.t+'</small></span><span class="book-arrow" aria-hidden="true">›</span></button>';
+ const groups=E.map((e,j)=>'<section class="book-group '+(j===4?'special':'')+'" style="--ec:'+e[2]+'"><div class="book-group-heading"><h3>'+(j===4?'第13の星座':e[0]+'の星座')+'</h3><p>'+e[1]+'</p></div><div class="book-grid">'+T.map((t,i)=>t.e===j?card(t,i):'').join('')+'</div></section>').join('');
+ screen('<section><div class="screen-heading"><h2>愛の13タイプ図鑑</h2><p class="muted">詳しく知りたい星座を選んでください。</p></div>'+groups+'<p class="notice">同じタイプでも、愛情表現には個人差があります。</p><div class="actions"><button class="outline" id="bookHome">トップへ</button></div></section>','book');
+ document.querySelectorAll('[data-book-type]').forEach(el=>el.addEventListener('click',()=>{bookScroll=window.scrollY;typeDetail(+el.dataset.bookType)}));
+ bind('bookHome',home);
+ if(restore===true)window.scrollTo({top:bookScroll,behavior:'instant'});else bookScroll=0;
+}
+function typeDetail(i){
+ if(!Number.isInteger(i)||i<0||i>=T.length){typebook();return;}
+ const t=T[i],v=INSIGHTS[i],e=E[t.e];
+ screen('<section class="book-profile" style="--ec:'+e[2]+'"><div class="book-profile-top"><button class="outline" id="bookBack">‹ 13タイプ図鑑</button><span class="muted small">'+(t.e===4?'第13の星座':e[0]+'の星座')+'</span></div><div class="book-hero"><span class="book-symbol" aria-hidden="true">'+t.s+'</span><h2>'+t.z+'</h2><p class="book-subtitle">'+t.t+'</p></div><div class="two book-axis"><div class="axis"><h3>愛し方</h3><p>'+t.g+'</p></div><div class="axis need"><h3>愛され方</h3><p>'+t.n+'</p></div></div><div class="panel"><h3>愛を感じる瞬間</h3>'+ul(v.yes)+'</div><div class="panel"><h3>愛を疑いやすい瞬間</h3>'+ul(v.no)+'</div><div class="panel"><h3>届け方によって負担になること</h3><p>'+v.av+'</p></div><div class="panel"><h3>関係を深めるヒント</h3><p>'+t.tip+'</p></div><div class="book-profile-nav"><button id="prevType" class="outline" '+(i===0?'disabled':'')+'>‹ '+(i===0?'前の星座':T[i-1].z)+'</button><button id="nextType" class="outline" '+(i===T.length-1?'disabled':'')+'>'+(i===T.length-1?'次の星座':T[i+1].z)+' ›</button></div><div class="actions"><button id="bookList" class="primary">13タイプ一覧へ</button></div></section>','bookDetail');
+ bind('bookBack',()=>typebook(true));bind('bookList',()=>typebook(true));
+ if(i>0)bind('prevType',()=>typeDetail(i-1));if(i<T.length-1)bind('nextType',()=>typeDetail(i+1));
 }
 bind('homeBtn',home);bind('typesBtn',typebook);bind('matchBtn',()=>compatibility());bind('resultBtn',result);load();persist();home();
 </script></body></html>
