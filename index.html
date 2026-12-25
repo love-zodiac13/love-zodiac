@@ -102,6 +102,12 @@
 .diagnosis-option.outline .diagnosis-count{color:var(--gold)}
 .diagnosis-option.outline small{color:var(--muted)}
 @media(max-width:600px){.diagnosis-choice{padding-top:10px}.diagnosis-grid{grid-template-columns:1fr;gap:12px;margin-top:20px}.diagnosis-option{min-height:165px;padding:17px 12px;gap:4px}.diagnosis-option strong{font-size:20px}.diagnosis-count{font-size:40px}.diagnosis-option small{font-size:12px}}
+
+/* Improve readability of response-scale labels without enlarging the question cards. */
+.scale-labels{font-size:14px;font-weight:600;line-height:1.45}
+.scale-labels span:first-child{color:#d0d9f4}
+.scale-labels span:last-child{color:#ffe0a0}
+@media(max-width:600px){.scale-labels{font-size:13px}}
 </style></head>
 <body>
 <header><button class="brand" id="homeBtn">✧ LOVE ZODIAC 13</button><div class="nav"><button id="matchBtn">相性</button><button id="typesBtn">図鑑</button><button id="resultBtn" hidden>結果</button></div></header>
