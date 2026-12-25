@@ -108,6 +108,13 @@
 .scale-labels span:first-child{color:#d0d9f4}
 .scale-labels span:last-child{color:#ffe0a0}
 @media(max-width:600px){.scale-labels{font-size:13px}}
+
+.priority-intro{border:1px solid #a998cd55;background:#bdb1f011;border-radius:15px;padding:16px 18px;margin:16px 0 10px}
+.priority-intro h3{font-size:17px;color:#dcd2ff}
+.priority-intro p{margin:7px 0 0;font-size:14px;color:var(--muted)}
+.priority-item .scale-labels{gap:16px}
+.priority-item .scale-labels span{color:var(--ink)!important;flex:1;line-height:1.5}
+.priority-item .scale-stars::before{background:linear-gradient(90deg,#b7a4e1,#666682 50%,#b7a4e1)}
 </style></head>
 <body>
 <header><button class="brand" id="homeBtn">✧ LOVE ZODIAC 13</button><div class="nav"><button id="matchBtn">相性</button><button id="typesBtn">図鑑</button><button id="resultBtn" hidden>結果</button></div></header>
@@ -265,45 +272,54 @@ bind('short',()=>start('short'));bind('long',()=>start('long'));bind('resume',qu
 }
 function start(mode){if(state.mode&&state.answers.some(v=>v!==null)&&!state.answers.every(v=>v!==null)&&!confirm('途中の回答を破棄して新しい診断を始めますか？'))return;questions=makeQ(mode);state.mode=mode;state.answers=Array(questions.length).fill(null);state.pos=0;persist();quiz()}
 
+
 const PAGE_SIZE=5;
-function pageStart(){return Math.floor(state.pos/PAGE_SIZE)*PAGE_SIZE}
-function pageEnd(){return Math.min(pageStart()+PAGE_SIZE,questions.length)}
-function renderScale(q,i){const a=state.answers[i];return '<article class="quiz-item"><h2 id="question-'+i+'">'+q.text+'</h2><div class="quiz-scale '+(a===null?'':'answered')+'" data-scale="'+i+'"><div class="scale-labels" aria-hidden="true"><span>'+(q.ends?q.ends[0]:'当てはまらない')+'</span><span>'+(q.ends?q.ends[1]:'当てはまる')+'</span></div><div class="scale-control"><div class="scale-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><input type="range" min="0" max="4" step="1" value="'+(a??2)+'" data-question="'+i+'" aria-labelledby="question-'+i+'" aria-valuetext="'+answerLabel(q,a)+'"></div><output class="scale-current" aria-live="polite">'+(a===null?'選択してください':answerLabel(q,a))+'</output></div></article>'}
+// Display the standard scales first, then the bipolar priority scales on a separate page.
+// Keep original question indices so existing saved answers and scoring remain compatible.
+function quizPages(){
+ const standard=[],priority=[];
+ questions.forEach((q,i)=>(q.ends?priority:standard).push(i));
+ const pages=[];for(let j=0;j<standard.length;j+=PAGE_SIZE)pages.push(standard.slice(j,j+PAGE_SIZE));
+ for(let j=0;j<priority.length;j+=PAGE_SIZE)pages.push(priority.slice(j,j+PAGE_SIZE));
+ return pages;
+}
+function currentPage(){const pages=quizPages();const p=pages.findIndex(indices=>indices.includes(state.pos));return Math.max(0,p)}
+function pageIndices(){return quizPages()[currentPage()]||[]}
+function renderScale(q,i){const a=state.answers[i];return '<article class="quiz-item '+(q.ends?'priority-item':'')+'"><h2 id="question-'+i+'">'+q.text+'</h2><div class="quiz-scale '+(a===null?'':'answered')+'" data-scale="'+i+'"><div class="scale-labels" aria-hidden="true"><span>'+(q.ends?q.ends[0]:'当てはまらない')+'</span><span>'+(q.ends?q.ends[1]:'当てはまる')+'</span></div><div class="scale-control"><div class="scale-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><input type="range" min="0" max="4" step="1" value="'+(a??2)+'" data-question="'+i+'" aria-labelledby="question-'+i+'" aria-valuetext="'+answerLabel(q,a)+'"></div><output class="scale-current" aria-live="polite">'+(a===null?'選択してください':answerLabel(q,a))+'</output></div></article>'}
+
 function quiz(){
-let p=pageStart(),e=pageEnd(),last=e===questions.length;
-state.pos=p;persist();
-screen('<section class="quiz"><div class="progressline"><span>Q'+(p+1)+'–'+e+' / '+questions.length+'</span><span id="answeredCount"></span></div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+questions.length+'" aria-label="診断の進捗"><i></i></div><div class="panel quiz-batch">'+questions.slice(p,e).map((q,j)=>renderScale(q,p+j)).join('')+'<div class="spread"><button id="back" class="outline" '+(p===0?'disabled':'')+'>戻る</button><button id="next" class="primary">'+(last?'結果へ':'次へ')+'</button></div><div id="pageStatus" class="muted small center" role="status" style="margin-top:10px"></div></div><p class="muted small center">途中の回答はこの端末に保存されます。</p><div class="actions"><button id="pause" class="outline">中断してトップへ</button></div></section>','quiz');
-document.querySelectorAll('[data-question]').forEach(input=>{
-const chooseCurrent=()=>choose(+input.dataset.question,+input.value);
-input.addEventListener('input',chooseCurrent);
-input.addEventListener('change',chooseCurrent);
-input.addEventListener('click',chooseCurrent);
-input.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();chooseCurrent()}});
-});
-bind('back',()=>{state.pos=Math.max(0,p-PAGE_SIZE);persist();quiz()});bind('next',advance);bind('pause',home);updateQuizProgress();
+ const pages=quizPages(),p=currentPage(),indices=pages[p],offset=pages.slice(0,p).reduce((n,x)=>n+x.length,0),end=offset+indices.length,last=p===pages.length-1,priority=indices.every(i=>!!questions[i].ends);
+ state.pos=indices[0];persist();
+ screen('<section class="quiz"><div class="progressline"><span>Q'+(offset+1)+'–'+end+' / '+questions.length+'</span><span id="answeredCount"></span></div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+questions.length+'" aria-label="診断の進捗"><i></i></div>'+(priority?'<div class="priority-intro"><h3>最後に、どちらに近いか選んでください。</h3><p>左右の選択肢を比べて、自分に近い位置を選びます。どちらも同じくらいなら中央を選んでください。</p></div>':'')+'<div class="panel quiz-batch">'+indices.map(i=>renderScale(questions[i],i)).join('')+'<div class="spread"><button id="back" class="outline" '+(p===0?'disabled':'')+'>戻る</button><button id="next" class="primary">'+(last?'結果へ':'次へ')+'</button></div><div id="pageStatus" class="muted small center" role="status" style="margin-top:10px"></div></div><p class="muted small center">途中の回答はこの端末に保存されます。</p><div class="actions"><button id="pause" class="outline">中断してトップへ</button></div></section>','quiz');
+ document.querySelectorAll('[data-question]').forEach(input=>{
+ const chooseCurrent=()=>choose(+input.dataset.question,+input.value);
+ input.addEventListener('input',chooseCurrent);input.addEventListener('change',chooseCurrent);input.addEventListener('click',chooseCurrent);
+ input.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();chooseCurrent()}});
+ });
+ bind('back',()=>{if(p>0){state.pos=pages[p-1][0];persist();quiz()}});bind('next',advance);bind('pause',home);updateQuizProgress();
 }
 function updateQuizProgress(){
-const answered=state.answers.filter(v=>v!==null).length;
-const progress=document.querySelector('.quiz .progress');
-progress.setAttribute('aria-valuenow',String(answered));progress.querySelector('i').style.width=(answered/questions.length*100)+'%';
-document.getElementById('answeredCount').textContent=answered+' / '+questions.length+' 回答済み';
-const remaining=state.answers.slice(pageStart(),pageEnd()).filter(v=>v===null).length;
-document.getElementById('next').disabled=remaining>0;
-document.getElementById('pageStatus').textContent=remaining?'あと'+remaining+'問回答してください。':'';
+ const answered=state.answers.filter(v=>v!==null).length;
+ const progress=document.querySelector('.quiz .progress');
+ progress.setAttribute('aria-valuenow',String(answered));progress.querySelector('i').style.width=(answered/questions.length*100)+'%';
+ document.getElementById('answeredCount').textContent=answered+' / '+questions.length+' 回答済み';
+ const remaining=pageIndices().filter(i=>state.answers[i]===null).length;
+ document.getElementById('next').disabled=remaining>0;
+ document.getElementById('pageStatus').textContent=remaining?'あと'+remaining+'問回答してください。':'';
 }
 function choose(i,n){
-if(!Number.isInteger(i)||i<pageStart()||i>=pageEnd()||!Number.isInteger(n)||n<0||n>4)return;
-state.answers[i]=n;persist();
-const box=document.querySelector('[data-scale="'+i+'"]'),input=box.querySelector('input');
-box.classList.add('answered');input.value=n;input.setAttribute('aria-valuetext',answerLabel(questions[i],n));box.querySelector('output').textContent=answerLabel(questions[i],n);
-updateQuizProgress();
+ if(!Number.isInteger(i)||!pageIndices().includes(i)||!Number.isInteger(n)||n<0||n>4)return;
+ state.answers[i]=n;persist();
+ const box=document.querySelector('[data-scale="'+i+'"]'),input=box.querySelector('input');
+ box.classList.add('answered');input.value=n;input.setAttribute('aria-valuetext',answerLabel(questions[i],n));box.querySelector('output').textContent=answerLabel(questions[i],n);
+ updateQuizProgress();
 }
 function advance(){
-if(state.answers.slice(pageStart(),pageEnd()).some(v=>v===null))return;
-if(pageEnd()<questions.length){state.pos=pageEnd();persist();quiz();return}
-const missing=state.answers.indexOf(null);if(missing!==-1){state.pos=missing;persist();quiz();return}calculate();
+ const pages=quizPages(),p=currentPage();
+ if(pages[p].some(i=>state.answers[i]===null))return;
+ if(p<pages.length-1){state.pos=pages[p+1][0];persist();quiz();return}
+ const missing=state.answers.indexOf(null);if(missing!==-1){state.pos=missing;persist();quiz();return}calculate();
 }
-
 function calculate(){
  const s=[Array(13).fill(0),Array(13).fill(0)],raw=[Array.from({length:13},()=>[]),Array.from({length:13},()=>[])],priority=[[],[]];
  const av5=Array(13).fill(0);questions.forEach((q,j)=>{const v=state.answers[j];if(q.av!==undefined){av5[q.av]+=v*(state.mode==='short'?1:0.5);return;}if(q.priority!==undefined){priority[q.a][q.priority]=v;return;}s[q.a][q.i]+=v*(state.mode==='short'?3:1.5);raw[q.a][q.i][q.k]=v;});
