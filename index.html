@@ -201,7 +201,7 @@ function lowest(r){
  html+='<details class="insight-detail"><summary>13類型の負担度を見る</summary>'+v.map((n,i)=>'<div class="barrow" style="--ec:'+E[T[i].e][2]+'"><span>'+T[i].s+' '+T[i].z+'</span><div class="track"><i style="width:'+(n===null?0:n*25)+'%"></i></div><span class="score">'+(n===null?'未測定':Math.round(n*25))+'</span></div>').join('')+'</details>';
  if(answered<13)html+='<p class="muted small">旧版の結果です。未測定項目があります。</p>';
  }else html+='<p class="muted small">旧版の結果では未測定です。新しい診断で確認できます。</p>';
- html+='<p class="muted small">苦手な愛は端末内に保存され、相性診断の入力には含まれません。</p></div>';
+ html+='</div>';
  return html+'<div class="panel"><h3>優先度の低い愛</h3><p class="muted small">愛され方の下位3類型（同点は併記）。得点が低いだけでは負担や嫌悪を意味しません。</p><div class="low-chips">'+display.map(x=>'<span style="--ec:'+E[T[x.i].e][2]+'">'+sign(x.i)+' <b>'+pct(x.v)+'</b></span>').join('')+'</div></div>';
 }
 function translateCard(i){const x=INSIGHTS[i];return '<div class="translation"><div class="eyebrow" style="color:'+E[T[i].e][2]+'">'+sign(i)+'</div><p class="small muted">相手の行動</p><b>'+x.action+'</b><p class="small muted">受け取り方の例</p><div class="quote">「'+x.usual+'」</div><p class="small muted">別の解釈</p><div class="quote translated">「'+x.meaning+'」</div><p class="small"><b>話し合いのヒント</b>：'+x.ask+'</p></div>'}
